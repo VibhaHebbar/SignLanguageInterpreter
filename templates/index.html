@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}SignBridge — ISL Communication{% endblock %}
+
+{% block content %}
+
+<!-- Hero -->
+<section class="sb-hero">
+  <div class="sb-hero-bg"></div>
+  <div class="sb-hero-inner">
+    <div class="sb-hero-badge"><i class="bi bi-stars"></i> AI-Powered ISL Recognition</div>
+    <h1 class="sb-hero-title">
+      Bridging the gap between<br>
+      <span class="sb-hero-highlight">sign and speech</span>
+    </h1>
+    <p class="sb-hero-sub">
+      SignBridge uses deep learning and VAE augmentation to recognize Indian Sign Language in real time — and convert speech into ISL sign videos.
+    </p>
+    <div class="sb-hero-actions">
+      <a href="{{ url_for('sign_to_text') }}" class="sb-btn sb-btn-primary">
+        <i class="bi bi-camera-video-fill"></i> Start Signing
+      </a>
+      <a href="{{ url_for('audio_to_sign') }}" class="sb-btn sb-btn-outline">
+        <i class="bi bi-mic-fill"></i> Speak to Sign
+      </a>
+    </div>
+  </div>
+</section>
+
+
+
+
+<!-- How it works -->
+<section class="sb-how">
+  <div class="sb-section-inner">
+    <div class="sb-section-label">Under the hood</div>
+    <h2 class="sb-section-title">How it works</h2>
+    <div class="sb-steps">
+      <div class="sb-step">
+        <div class="sb-step-num">01</div>
+        <div class="sb-step-content">
+          <h4>MediaPipe Extraction</h4>
+          <p>Google's MediaPipe Hands detects 21 hand landmarks (x, y, z) from each webcam frame — 63 features total.</p>
+        </div>
+      </div>
+      <div class="sb-step-arrow"><i class="bi bi-arrow-right"></i></div>
+      <div class="sb-step">
+        <div class="sb-step-num">02</div>
+        <div class="sb-step-content">
+          <h4>VAE Augmentation</h4>
+          <p>A class-wise Variational Autoencoder generates synthetic landmark samples, tripling the training data.</p>
+        </div>
+      </div>
+      <div class="sb-step-arrow"><i class="bi bi-arrow-right"></i></div>
+      <div class="sb-step">
+        <div class="sb-step-num">03</div>
+        <div class="sb-step-content">
+          <h4>SVM Classification</h4>
+          <p>An RBF-kernel SVM trained on real + synthetic data predicts the sign with confidence score.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

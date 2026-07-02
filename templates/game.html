@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Game | ISL Communicator{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1 class="page-title">Learning Game</h1>
+  <p class="page-subtitle">Perform the target sign shown below.</p>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="target-banner mb-3">
+      <div class="target-icon"><i class="bi bi-bullseye"></i></div>
+      <div>
+        <div class="small text-muted">Target</div>
+        <span id="targetSign">—</span>
+      </div>
+    </div>
+
+    <div class="webcam-frame mb-3" id="webcamFrame">
+      <div id="webcamPlaceholder" class="webcam-placeholder">
+        <i class="bi bi-camera-video"></i>
+        <span>Starting camera…</span>
+      </div>
+      <video id="webcam" autoplay playsinline muted></video>
+      <canvas id="captureCanvas" class="d-none"></canvas>
+    </div>
+
+    <p id="cameraHint" class="camera-hint"></p>
+
+    <div class="d-flex flex-wrap gap-2">
+      <button id="btnNewRound" type="button" class="btn-action btn-action-warning">New target</button>
+      <button id="btnCheck" type="button" class="btn-action btn-action-primary">Check sign</button>
+      <button id="btnRetryCam" type="button" class="btn btn-outline-secondary btn-sm">Retry camera</button>
+    </div>
+
+    <p id="gameFeedback" class="mt-3 mb-1"></p>
+    <p class="text-muted small">Last: <span id="lastPrediction">—</span></p>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card scoreboard">
+      <div class="card-header text-center">Score</div>
+      <div class="card-body text-center">
+        <div class="score-item">
+          <span class="score-label">Points</span>
+          <span id="scoreValue" class="score-number">0</span>
+        </div>
+        <div class="score-item">
+          <span class="score-label">Attempts</span>
+          <span id="attemptsValue" class="score-number">0</span>
+        </div>
+        <div class="score-item">
+          <span class="score-label">Accuracy</span>
+          <span id="accuracyValue" class="score-number">0%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  window.GAME_LABELS = {{ labels | tojson }};
+</script>
+<script type="module" src="{{ url_for('static', filename='js/game.js') }}"></script>
+{% endblock %}

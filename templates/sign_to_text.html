@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block title %}Sign → Text | SignBridge{% endblock %}
+
+{% block content %}
+<div class="sb-page">
+
+  <div class="sb-page-header">
+    <div class="sb-page-icon sb-page-icon-green"><i class="bi bi-camera-video-fill"></i></div>
+    <div>
+      <h1 class="sb-page-title">Sign → Text</h1>
+      <p class="sb-page-sub">Show your hand sign to the webcam — AI recognizes it in real time.</p>
+    </div>
+  </div>
+
+  <div class="sb-stt-layout">
+
+    <!-- Left: Webcam -->
+    <div class="sb-stt-left">
+      <div class="sb-card">
+        <div class="sb-card-header">
+          <i class="bi bi-camera-video"></i> Live Camera
+          <span class="sb-live-badge" id="liveBadge" style="display:none">LIVE</span>
+        </div>
+        <div class="sb-webcam-wrap">
+          <div class="sb-webcam-placeholder" id="webcamPlaceholder">
+            <i class="bi bi-camera-video-off"></i>
+            <p>Camera not started</p>
+            <small>Click "Start Camera" below</small>
+          </div>
+          <video id="webcamVideo" autoplay playsinline muted style="display:none"></video>
+          <canvas id="webcamCanvas" style="display:none"></canvas>
+        </div>
+        <div class="sb-webcam-controls">
+          <button id="btnStart" class="sb-btn sb-btn-primary">
+            <i class="bi bi-camera-video-fill"></i> Start Camera
+          </button>
+          <button id="btnStop" class="sb-btn sb-btn-outline" style="display:none">
+            <i class="bi bi-stop-fill"></i> Stop
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Prediction -->
+    <div class="sb-stt-right">
+
+      <div class="sb-card sb-pred-card">
+        <div class="sb-card-header"><i class="bi bi-stars"></i> Prediction</div>
+        <div class="sb-card-body">
+          <div class="sb-pred-label" id="predLabel">—</div>
+          <div class="sb-pred-conf-row">
+            <span class="sb-pred-conf-text" id="predConf">Confidence: —</span>
+          </div>
+          <div class="sb-conf-bar">
+            <div class="sb-conf-fill" id="confFill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sb-card sb-history-card">
+        <div class="sb-card-header">
+          <i class="bi bi-clock-history"></i> Recent Signs
+          <button class="sb-clear-btn" id="btnClear">Clear</button>
+        </div>
+        <div class="sb-card-body">
+          <div id="historyList" class="sb-history-list">
+            <p class="sb-empty">Signs will appear here as you sign.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="sb-card sb-classes-card">
+        <div class="sb-card-header"><i class="bi bi-grid"></i> Recognizable Signs</div>
+        <div class="sb-card-body">
+          <div class="sb-classes-grid">
+            <span class="sb-class-tag">A–Z Alphabets</span>
+            <span class="sb-class-tag">afraid</span>
+            <span class="sb-class-tag">agree</span>
+            <span class="sb-class-tag">assistance</span>
+            <span class="sb-class-tag">bad</span>
+            <span class="sb-class-tag">become</span>
+            <span class="sb-class-tag">college</span>
+            <span class="sb-class-tag">doctor</span>
+            <span class="sb-class-tag">from</span>
+            <span class="sb-class-tag">pain</span>
+            <span class="sb-class-tag">pray</span>
+            <span class="sb-class-tag">secondary</span>
+            <span class="sb-class-tag">skin</span>
+            <span class="sb-class-tag">small</span>
+            <span class="sb-class-tag">specific</span>
+            <span class="sb-class-tag">stand</span>
+            <span class="sb-class-tag">today</span>
+            <span class="sb-class-tag">warn</span>
+            <span class="sb-class-tag">which</span>
+            <span class="sb-class-tag">work</span>
+            <span class="sb-class-tag">you</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script type="module"
+        src="{{ url_for('static', filename='js/sign_to_text.js') }}">
+</script>
+{% endblock %}

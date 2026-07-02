@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}Train Model | ISL Communicator{% endblock %}
+
+{% block content %}
+<div class="page-header animate-in">
+  <span class="page-badge"><i class="bi bi-cpu-fill"></i> Training</span>
+  <h1 class="page-title">Model Training</h1>
+  <p class="page-subtitle">Review your dataset, train the Random Forest classifier, and deploy model.pkl.</p>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-6 animate-in delay-1">
+    <div class="card glass-card h-100">
+      <div class="card-header"><i class="bi bi-database me-2"></i>Dataset statistics</div>
+      <div class="card-body">
+        <div class="d-flex flex-wrap gap-3 mb-3">
+          <div>
+            <div class="small text-muted">Total samples</div>
+            <div class="fs-3 fw-bold" id="totalSamples">{{ stats.total_samples }}</div>
+          </div>
+          <div>
+            <div class="small text-muted">Model status</div>
+            {% if model_exists %}
+              <span class="stat-pill ready mt-1"><i class="bi bi-check-circle-fill"></i> model.pkl ready</span>
+            {% else %}
+              <span class="stat-pill pending mt-1"><i class="bi bi-hourglass-split"></i> Not trained</span>
+            {% endif %}
+          </div>
+        </div>
+        <ul id="labelList" class="list-group list-group-flush rounded-3 overflow-hidden border">
+          {% for label, count in stats.labels.items() %}
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            <span class="fw-medium">{{ label }}</span>
+            <span class="badge rounded-pill" style="background: rgba(79, 70, 229, 0.15); color: var(--primary);">{{ count }}</span>
+          </li>
+          {% else %}
+          <li class="list-group-item text-muted">No samples yet — run <code>collect_dataset.py</code></li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6 animate-in delay-2">
+    <div class="card glass-card">
+      <div class="card-header"><i class="bi bi-graph-up-arrow me-2"></i>Train Random Forest</div>
+      <div class="card-body">
+        <p class="text-muted small">Reads <code>dataset/dataset.csv</code> and saves <code>models/model.pkl</code>.</p>
+        <button id="btnTrain" type="button" class="btn btn-train-run btn-lg w-100">
+          <i class="bi bi-lightning-charge-fill me-2"></i>Run training
+        </button>
+        <pre id="trainOutput" class="train-output mt-3 p-3 mb-0" style="max-height: 260px; overflow: auto;">Ready.</pre>
+      </div>
+    </div>
+
+    <div class="card glass-card mt-4">
+      <div class="card-header"><i class="bi bi-diagram-3 me-2"></i>VAE + LSTM experiment (ISL-CSLTR)</div>
+      <div class="card-body">
+        <p class="text-muted small mb-3">
+          Extracts landmarks from <code>data/ISL_CSLRT_Corpus/</code>, trains VAE + LSTM,
+          and writes <code>extraction_stats.json</code> for your paper.
+        </p>
+        <div id="vaeLstmSummary" class="small mb-3 text-muted">
+          {% if vae_lstm.summary and vae_lstm.summary.final_total_samples %}
+          <div class="p-2 rounded mb-2" style="background: rgba(79,70,229,0.08);">
+            Last run: {{ vae_lstm.summary.final_total_samples }} samples,
+            detection {{ vae_lstm.summary.detection_rate_percent or '—' }}%,
+            baseline acc {{ vae_lstm.summary.baseline_accuracy or '—' }},
+            augmented acc {{ vae_lstm.summary.augmented_accuracy or '—' }}
+          </div>
+          {% else %}
+          <span>No completed VAE + LSTM run yet.</span>
+          {% endif %}
+        </div>
+        <button id="btnVaeLstm" type="button" class="btn btn-train-run btn-lg w-100" {% if vae_lstm.running %}disabled{% endif %}>
+          <i class="bi bi-robot me-2"></i>
+          <span id="btnVaeLstmLabel">{% if vae_lstm.running %}Experiment running…{% else %}Run VAE + LSTM experiment{% endif %}</span>
+        </button>
+        <p class="text-muted small mt-2 mb-0">
+          Full corpus may take hours on CPU. Keep this tab open or poll via API.
+        </p>
+        <pre id="vaeLstmOutput" class="train-output mt-3 p-3 mb-0" style="max-height: 280px; overflow: auto;">{% if vae_lstm.log_tail %}{{ vae_lstm.log_tail }}{% else %}Ready.{% endif %}</pre>
+      </div>
+    </div>
+
+    <div class="card glass-card mt-4">
+      <div class="card-header"><i class="bi bi-camera me-2"></i>Collect data (CLI)</div>
+      <div class="card-body text-muted">
+        <code class="d-block mb-2 p-2 rounded" style="background: rgba(79,70,229,0.08);">python collect_dataset.py</code>
+        <p class="mb-1 small"><kbd>S</kbd> save sample · <kbd>Q</kbd> quit</p>
+        <p class="mb-0 small">Labels: HELLO, THANK YOU, YES, NO, PLEASE</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/train.js') }}"></script>
+{% endblock %}

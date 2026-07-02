@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Speech → Sign | SignBridge{% endblock %}
+
+{% block content %}
+<div class="sb-page">
+
+  <div class="sb-page-header">
+    <div class="sb-page-icon"><i class="bi bi-mic-fill"></i></div>
+    <div>
+      <h1 class="sb-page-title">Speech → Sign</h1>
+      <p class="sb-page-sub">Speak naturally — SignBridge converts your words into ISL sign videos.</p>
+    </div>
+  </div>
+
+  <!-- Mic Section -->
+  <div class="sb-card sb-mic-card">
+    <button id="btnListen" type="button" class="sb-mic-btn" aria-label="Microphone">
+      <i class="bi bi-mic-fill"></i>
+    </button>
+    <p id="speechStatus" class="sb-mic-status">Tap the microphone to speak</p>
+  </div>
+
+  <!-- Recognized Text -->
+  <div class="sb-card sb-recognized-card">
+    <div class="sb-recognized-label">You said</div>
+    <p id="recognizedText" class="sb-recognized-text">—</p>
+  </div>
+
+  <!-- Videos -->
+  <div class="sb-card">
+    <div class="sb-card-header">
+      <i class="bi bi-play-circle"></i> ISL Sign Video
+    </div>
+    <div class="sb-card-body">
+      <div id="videoContainer" class="sb-video-grid">
+        <p class="sb-empty">Videos appear after you speak.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- How to use -->
+  <div class="sb-card sb-hint-card">
+    <div class="sb-card-header"><i class="bi bi-info-circle"></i> How to use</div>
+    <div class="sb-card-body">
+      <div class="sb-hint-grid">
+        <div class="sb-hint-item">
+          <span class="sb-hint-num">1</span>
+          <span>Click the microphone button</span>
+        </div>
+        <div class="sb-hint-item">
+          <span class="sb-hint-num">2</span>
+          <span>Speak clearly in English</span>
+        </div>
+        <div class="sb-hint-item">
+          <span class="sb-hint-num">3</span>
+          <span>Watch the ISL sign video play</span>
+        </div>
+      </div>
+      <p class="sb-hint-note"><i class="bi bi-exclamation-circle"></i> Use Chrome or Edge for best speech recognition.</p>
+    </div>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/audio_to_sign.js') }}"></script>
+{% endblock %}
